@@ -1,0 +1,6 @@
+{"container_id": "msku-123456-7", "event_type": "DECHARGEMENT", "timestamp": "2026-10-02T08:15:00", "zone_parc": null, "navire": "MSC AURORA", "type_conteneur": "40HC"}
+{"container_id": "msku-123456-7", "event_type": "MISE_EN_PARC", "timestamp": "2026-10-02T11:40:00", "zone_parc": "Z3", "navire": "MSC AURORA", "type_conteneur": "40HC"}
+{"container_id": "msku-123456-7", "event_type": "SORTIE", "timestamp": "2026-10-07T16:30:00", "zone_parc": "Z3", "navire": "MSC AURORA", "type_conteneur": "40HC"}
+{"container_id": "cmau-765432-1", "event_type": "DECHARGEMENT", "timestamp": "2026-10-02T09:00:00", "zone_parc": null, "navire": "CMA CGM KRIBI", "type_conteneur": "40DV"}
+{"container_id": "cmau-765432-1", "event_type": "MISE_EN_PARC", "timestamp": "2026-10-02T12:10:00", "zone_parc": "Z1", "navire": "CMA CGM KRIBI", "type_conteneur": "40DV"}
+{"container_id": "mscu-111222-3", "event_type": "DECHARGEMENT", "timestamp": "2026-10-03T07:30:00", "zone_parc": null, "navire": "MSC AURORA", "type_conteneur": "20DV"}

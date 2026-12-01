@@ -1,0 +1,4 @@
+id_conteneur;date_scan;resultat;inspection_physique;duree_inspection_h
+MSKU 1234567;1791212400;SUSPECT;O;18
+CMAU 7654321;1791216000;OK;N;
+MSCU 1112223;1791288000;OK;N;
