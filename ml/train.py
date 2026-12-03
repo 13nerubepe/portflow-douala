@@ -4,6 +4,7 @@ Lancement (dans le conteneur Jupyter) :
     docker compose exec jupyter python work/ml/train.py
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -92,11 +93,19 @@ pipeline = Pipeline(stages=indexers + [imputer, assembler, gbt])
 # ------------------------------------------------------------------
 # 5. RÉGLAGE DES HYPERPARAMÈTRES
 # ------------------------------------------------------------------
-grille = (ParamGridBuilder()
-          .addGrid(gbt.maxDepth, [4, 6])
-          .addGrid(gbt.maxIter, [50, 100])
-          .addGrid(gbt.stepSize, [0.05, 0.1])
-          .build())
+# GRILLE_RAPIDE=1 : une seule combinaison (PC peu puissant ou test rapide)
+if os.environ.get("GRILLE_RAPIDE") == "1":
+    grille = (ParamGridBuilder()
+              .addGrid(gbt.maxDepth, [4])
+              .addGrid(gbt.maxIter, [50])
+              .addGrid(gbt.stepSize, [0.1])
+              .build())
+else:
+    grille = (ParamGridBuilder()
+              .addGrid(gbt.maxDepth, [4, 6])
+              .addGrid(gbt.maxIter, [50, 100])
+              .addGrid(gbt.stepSize, [0.05, 0.1])
+              .build())
 tvs = TrainValidationSplit(
     estimator=pipeline, estimatorParamMaps=grille,
     evaluator=RegressionEvaluator(labelCol="log_delai", metricName="rmse"),

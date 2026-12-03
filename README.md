@@ -118,6 +118,17 @@ npm start            # http://localhost:4200, les appels /api vont vers http://l
 | Qualité des données | lignes lues, doublons, rejets et lignes propres par source |
 | Versions du modèle | modèles v1 à v3 entraînés par time travel Delta |
 
+## PC avec peu de mémoire (4 Go de RAM)
+
+Réduisez la mémoire de Spark, le nombre de conteneurs et le réglage du modèle :
+
+```bash
+docker compose exec -d -e N_CONTENEURS=2000 -e SPARK_DRIVER_MEMORY=1g -e GRILLE_RAPIDE=1 jupyter bash -c "bash work/run_all.sh > work/run_all.log 2>&1"
+```
+
+Avant de lancer l'interface, arrêtez Jupyter pour libérer de la mémoire :
+`docker compose stop jupyter`, puis `docker compose --profile interface up -d --build`.
+
 ## Adresses utiles
 
 | Service | Adresse | Accès |

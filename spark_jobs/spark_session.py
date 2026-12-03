@@ -40,7 +40,11 @@ def get_spark(app_name="portflow"):
                 "org.apache.hadoop.fs.s3a.S3AFileSystem")
         # 4. Réglages généraux
         .config("spark.sql.session.timeZone", "UTC")
-        .config("spark.driver.memory", "2g")
+        # Mémoire de Spark : 2g par défaut, 1g sur un PC à 4 Go de RAM
+        # (docker compose exec -e SPARK_DRIVER_MEMORY=1g ...)
+        .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "2g"))
+        # Petites données : 16 partitions au lieu de 200, moins de mémoire et plus rapide
+        .config("spark.sql.shuffle.partitions", os.environ.get("SPARK_PARTITIONS", "16"))
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("WARN")
