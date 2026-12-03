@@ -1,5 +1,18 @@
+import glob
 import os
-from pyspark.sql import SparkSession
+import sys
+
+# Dans l'image jupyter/pyspark-notebook, Spark est installé dans /usr/local/spark,
+# mais il n'est ajouté au chemin de Python qu'au démarrage du notebook.
+# Un script lancé avec « docker compose exec ... python » ne le trouve donc pas :
+# on l'ajoute ici, avant d'importer pyspark.
+SPARK_HOME = os.environ.setdefault("SPARK_HOME", "/usr/local/spark")
+for chemin in [os.path.join(SPARK_HOME, "python")] + glob.glob(
+        os.path.join(SPARK_HOME, "python", "lib", "py4j-*-src.zip")):
+    if os.path.exists(chemin) and chemin not in sys.path:
+        sys.path.insert(0, chemin)
+
+from pyspark.sql import SparkSession  # noqa: E402
 
 
 def get_spark(app_name="portflow"):
