@@ -90,6 +90,23 @@ db.predictions.delete_many({})
 db.predictions.insert_many(json.loads(predictions.to_json(orient="records", force_ascii=False)))
 db.predictions.create_index("container_id")
 
+# ------------------------------------------------------------------
+# 4. FACTEURS ET QUALITÉ (pour le tableau de bord Angular)
+# ------------------------------------------------------------------
+FACTEURS = RACINE / "docs" / "facteurs.json"
+QUALITE = RACINE / "docs" / "rapport_qualite_silver.json"
+db.facteurs.delete_many({})
+if FACTEURS.exists():
+    contenu = json.loads(FACTEURS.read_text(encoding="utf-8"))
+    db.facteurs.insert_many(
+        [{"facteur": f, "version": version, "lignes": lignes} for f, lignes in contenu["facteurs"].items()]
+        + [{"facteur": "_resume", "version": version,
+            "delai_moyen_global_h": contenu["delai_moyen_global_h"], "validation": contenu["validation"]}])
+db.qualite.delete_many({})
+if QUALITE.exists():
+    db.qualite.insert_many([{"source": s, **c}
+                            for s, c in json.loads(QUALITE.read_text(encoding="utf-8")).items()])
+
 print(f"MongoDB « {BASE} » mis à jour :")
-for nom in ["predictions", "metrics", "feature_importance"]:
+for nom in ["predictions", "metrics", "feature_importance", "facteurs", "qualite"]:
     print(f"  {nom:<20} {db[nom].count_documents({}):>7} documents")

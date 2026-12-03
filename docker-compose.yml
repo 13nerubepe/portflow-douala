@@ -51,6 +51,27 @@ services:
       - mongodb
 
 
+  # API qui lit les résultats dans MongoDB (dossier api/)
+  # Lancée seulement avec : docker compose --profile interface up -d --build
+  api:
+    build: ./api
+    profiles: ["interface"]
+    environment:
+      MONGO_URI: mongodb://mongodb:27017
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+
+  # Tableau de bord Angular (template Sakai), servi par nginx sur http://localhost:4200
+  dashboard:
+    build: ./dashboard
+    profiles: ["interface"]
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
 
 volumes:
   minio-data:

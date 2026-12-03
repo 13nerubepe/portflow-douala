@@ -93,3 +93,36 @@ print(f"  Agents lents retrouvés dans le top 8 : {len(top8_agents & set(AGENTS_
 print(f"  Pays à contrôle renforcé dans le top 3 : {len(top3_pays & set(PAYS_CONTROLE_RENFORCE))} / 3")
 print(f"  Marchandises sensibles dans le top 3 : {len(top3_march & set(MARCHANDISES_SENSIBLES))} / 3")
 print(f"\nGraphiques enregistrés dans {FIGURES}")
+
+# ------------------------------------------------------------------
+# 4. EXPORT JSON (lu par ml/enregistrer_mongodb.py puis par le tableau de bord)
+# ------------------------------------------------------------------
+import json  # noqa: E402
+
+
+def lignes(stats, colonne):
+    return [{"modalite": r[colonne], "n": int(r["n"]), "moyenne_h": round(float(r["moyenne"]), 2),
+             "mediane_h": round(float(r["mediane"]), 2), "ecart_h": round(float(r["ecart_h"]), 2),
+             "ic95_h": round(float(r["ic95"]), 2)} for _, r in stats.iterrows()]
+
+
+SORTIE_JSON = FIGURES.parent / "facteurs.json"
+SORTIE_JSON.write_text(json.dumps({
+    "delai_moyen_global_h": round(moyenne_globale, 2),
+    "importances": [{"variable": n, "importance": round(float(v), 5)}
+                    for n, v in imp.sort_values(ascending=False).items()],
+    "facteurs": {
+        "marchandise": lignes(marchandises, "type_marchandise"),
+        "pays": lignes(pays, "pays_origine"),
+        "agent": lignes(agents, "agent_declarant"),
+    },
+    "validation": [
+        {"regle": "Agents lents (× 1,4)", "attendus": 8, "retrouves": len(top8_agents & set(AGENTS_LENTS)),
+         "dans": "top 8 des agents"},
+        {"regle": "Pays à contrôle renforcé (× 1,2)", "attendus": 3,
+         "retrouves": len(top3_pays & set(PAYS_CONTROLE_RENFORCE)), "dans": "top 3 des pays"},
+        {"regle": "Marchandises sensibles (× 1,3)", "attendus": 3,
+         "retrouves": len(top3_march & set(MARCHANDISES_SENSIBLES)), "dans": "top 3 des marchandises"},
+    ],
+}, indent=2, ensure_ascii=False), encoding="utf-8")
+print(f"Résultats détaillés enregistrés dans {SORTIE_JSON}")

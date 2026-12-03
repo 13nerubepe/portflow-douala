@@ -80,6 +80,44 @@ MongoDB portflow                     predictions · metrics · feature_importanc
    docker compose exec -e N_CONTENEURS=100000 jupyter bash work/run_all.sh
    ```
 
+## Tableau de bord (Angular)
+
+Une interface web présente les résultats : chiffres clés, facteurs de retard, prédictions
+conteneur par conteneur, qualité des données et versions du modèle. Elle est construite avec
+Angular et PrimeNG à partir du template [Sakai](https://github.com/primefaces/sakai-ng) (licence MIT),
+et lit les résultats dans MongoDB grâce à une petite API FastAPI.
+
+```
+MongoDB (résultats de run_all.sh)  →  api/ (FastAPI, port 8000)  →  dashboard/ (Angular, port 4200)
+```
+
+À lancer **après** `run_all.sh` (il faut que MongoDB contienne les résultats) :
+
+```bash
+docker compose --profile interface up -d --build
+```
+
+Puis ouvrir **http://localhost:4200**. La documentation de l'API est sur http://localhost:8000/docs.
+
+> Le premier lancement construit deux images (environ 1 à 2 Go d'espace disque pendant la construction).
+> Sans `--profile interface`, `docker compose up -d` ne lance que le pipeline, comme avant.
+
+**Développement sans Docker** (Node.js 20 ou plus) :
+
+```bash
+cd dashboard
+npm install
+npm start            # http://localhost:4200, les appels /api vont vers http://localhost:8000
+```
+
+| Page | Contenu |
+|---|---|
+| Tableau de bord | conteneurs analysés, délai moyen, erreur du modèle, gain sur la baseline, importances, délai par circuit, validation |
+| Facteurs de retard | top 10 et tableau complet par marchandise, pays ou agent, avec intervalle de confiance |
+| Prédictions | tableau paginé et filtrable : délai réel, délai prédit et erreur de chaque conteneur |
+| Qualité des données | lignes lues, doublons, rejets et lignes propres par source |
+| Versions du modèle | modèles v1 à v3 entraînés par time travel Delta |
+
 ## Adresses utiles
 
 | Service | Adresse | Accès |
@@ -88,6 +126,8 @@ MongoDB portflow                     predictions · metrics · feature_importanc
 | Jupyter | http://localhost:8888 | jeton : `portflow` |
 | Interface Spark (pendant un calcul) | http://localhost:4040 | — |
 | MongoDB | mongodb://localhost:27017 | base `portflow` |
+| Tableau de bord | http://localhost:4200 | avec `--profile interface` |
+| API | http://localhost:8000/docs | avec `--profile interface` |
 
 ## Lancer une étape seule
 

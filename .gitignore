@@ -225,3 +225,9 @@ data/
 .ipynb_checkpoints/
 
 .idea/
+
+# Tableau de bord Angular
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.angular/
+run_all.log
