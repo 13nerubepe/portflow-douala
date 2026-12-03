@@ -12,7 +12,6 @@ import { ApiService } from '@/app/core/api.service';
                 <div class="card">
                     <div class="font-semibold text-xl mb-2">PortFlow Douala</div>
                     <p class="m-0 leading-normal">
-                        Projet 02 · IND5049 · M2 Data Science · Institut Supérieur Saint Jean, Yaoundé · Groupe 6.<br />
                         Le pipeline rassemble trois sources de données portuaires (douane, manutention, scanning), reconstitue le parcours de chaque conteneur, prédit son délai de dédouanement et identifie ce qui l'allonge.
                         Les données sont <strong>simulées</strong> : les règles sont décrites dans <code>docs/hypotheses_simulation.md</code>.
                     </p>
